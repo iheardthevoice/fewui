@@ -129,8 +129,14 @@
     @apply pointer-events-none absolute end-0 top-0 z-[1] h-px [content:''] [background:var(--ui-list-group-separator)] [inset-inline-start:var(--ui-list-group-px)];
   }
 
-  .ui-list-group-card > *:has(.ui-icon-tile) + *::before {
+  .ui-list-group-card > *:has(.ui-icon-tile) + *::before,
+  .ui-list-group-card > *:has(.ui-list-item-prefix-slot > .ui-avatar) + *::before {
     @apply [inset-inline-start:calc(var(--ui-list-group-px)_+_var(--ui-list-group-tile)_+_var(--ui-list-group-gap))];
+  }
+
+  /** Kişi satırı: `#prefix` içindeki avatar ikon karosuyla aynı ölçüde; metin sütunu ve ayraç hizası tek kalır. */
+  .ui-list-group-card .ui-list-item-prefix-slot > .ui-avatar {
+    @apply size-[var(--ui-list-group-tile)] min-h-[var(--ui-list-group-tile)] min-w-[var(--ui-list-group-tile)];
   }
 
   @media (pointer: coarse) {
