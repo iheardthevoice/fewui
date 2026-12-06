@@ -709,6 +709,13 @@ export interface FileProps {
   basenameOnly?: boolean
   /** true: yalnızca ikon kabuğu (dışarıda etiket gösteren grid’ler için) */
   hideLabel?: boolean
+  /** Adın altında ikincil satır (ör. boyut "270 KB") */
+  description?: string
+  /** Küçük resim URL'i: verilirse ikon yerine kabukta görsel çizilir (yüklenemezse ikon) */
+  src?: string
+  /** true: karo düğme olur ve `click` yayar (önizleme / açma) */
+  interactive?: boolean
+  'onClick'?: (...args: any[]) => any
 }
 
 export declare const File: DefineComponent<FileProps>

@@ -1,0 +1,19 @@
+@layer components {
+  /** File — tıklanabilir karo (`interactive`): odak halkası kabuğa değil karoya çizilir. */
+  .ui-file--interactive {
+    @apply cursor-pointer rounded-2xl border-0 bg-transparent p-0 outline-none;
+  }
+
+  .ui-file--interactive:focus-visible .ui-file-icon-shell {
+    box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  }
+
+  /** Küçük resimli kabuk: kare, iç boşluksuz; görsel kabuğu doldurur. */
+  .ui-file-icon-shell--thumb {
+    @apply relative overflow-hidden;
+  }
+
+  .ui-file-thumb {
+    @apply absolute inset-0 block size-full object-cover;
+  }
+}

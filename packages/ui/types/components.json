@@ -2642,9 +2642,32 @@
         "required": false,
         "default": "false",
         "description": "true: yalnızca ikon kabuğu (dışarıda etiket gösteren grid’ler için)"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "default": "\"\"",
+        "description": "Adın altında ikincil satır (ör. boyut \"270 KB\")"
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": false,
+        "default": "\"\"",
+        "description": "Küçük resim URL'i: verilirse ikon yerine kabukta görsel çizilir (yüklenemezse ikon)"
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "true: karo düğme olur ve `click` yayar (önizleme / açma)"
       }
     ],
-    "events": [],
+    "events": [
+      "click"
+    ],
     "slots": []
   },
   {

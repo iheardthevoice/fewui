@@ -1,15 +1,28 @@
 <template>
-  <div
+  <component
+    :is="interactive ? 'button' : 'div'"
+    :type="interactive ? 'button' : undefined"
     class="ui-file group inline-flex max-w-full flex-col items-center gap-2 text-center select-none"
-    :class="rootSizeClass"
-    role="img"
+    :class="[rootSizeClass, interactive ? 'ui-file--interactive' : '']"
+    :role="interactive ? undefined : 'img'"
     :aria-label="ariaLabel"
+    @click="onClick"
   >
     <div
       class="ui-file-icon-shell flex items-center justify-center transition-transform duration-200 ease-out will-change-transform group-hover:-translate-y-0.5"
-      :class="[shellClasses, folderShellClass]"
+      :class="[shellClasses, folderShellClass, showThumb ? 'ui-file-icon-shell--thumb' : '']"
     >
+      <img
+        v-if="showThumb"
+        :src="src"
+        alt=""
+        class="ui-file-thumb"
+        loading="lazy"
+        decoding="async"
+        @error="thumbFailed = true"
+      >
       <ui-icon
+        v-else
         :name="resolvedIcon"
         :type="resolvedIconType"
         :size="iconSizeToken"
@@ -18,14 +31,24 @@
     </div>
     <span
       v-if="!hideLabel"
-      class="ui-file-name w-full truncate px-0.5 text-center font-medium leading-snug tracking-tight text-foreground"
-      :class="labelClass"
+      class="flex w-full min-w-0 flex-col items-center gap-0.5"
       aria-hidden="true"
-      :title="fullLabel"
     >
-      {{ displayLabel }}
+      <span
+        class="ui-file-name w-full truncate px-0.5 text-center font-medium leading-snug tracking-tight text-foreground"
+        :class="labelClass"
+        :title="fullLabel"
+      >
+        {{ displayLabel }}
+      </span>
+      <span
+        v-if="description"
+        class="ui-file-description ui-text-2xs w-full truncate text-center text-muted-foreground"
+      >
+        {{ description }}
+      </span>
     </span>
-  </div>
+  </component>
 </template>
 
 <script>
@@ -203,6 +226,35 @@ export default {
       type: Boolean,
       default: false,
     },
+    /** Adın altında ikincil satır (ör. boyut "270 KB") */
+    description: {
+      type: String,
+      default: '',
+    },
+    /** Küçük resim URL'i: verilirse ikon yerine kabukta görsel çizilir (yüklenemezse ikon) */
+    src: {
+      type: String,
+      default: '',
+    },
+    /** true: karo düğme olur ve `click` yayar (önizleme / açma) */
+    interactive: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  emits: ['click'],
+  data() {
+    return { thumbFailed: false }
+  },
+  watch: {
+    src() {
+      this.thumbFailed = false
+    },
+  },
+  methods: {
+    onClick(event) {
+      if (this.interactive) this.$emit('click', event)
+    },
   },
   computed: {
     preset() {
@@ -211,7 +263,10 @@ export default {
     ariaLabel() {
       const k = this.resolvedKind === 'folder' ? 'Folder' : 'File'
       const label = this.fullLabel || this.displayLabel
-      return `${label}, ${k}`
+      return [label, this.description, k].filter(Boolean).join(', ')
+    },
+    showThumb() {
+      return Boolean(this.src) && !this.thumbFailed && this.resolvedKind !== 'folder'
     },
     resolvedKind() {
       if (this.kind === 'folder') return 'folder'

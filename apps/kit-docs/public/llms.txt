@@ -91,7 +91,7 @@ Rules that apply everywhere: never put appearance classes on a `ui-*` component 
 - [ui-chart](https://fewui-kit.pages.dev/kit/components/ui-chart.html): props type, data, categoryKey, series, stacked, height, showLegend, showGrid, showAxis, showTooltip, valueFormatter, ariaLabel
 - [ui-collapsible](https://fewui-kit.pages.dev/kit/components/ui-collapsible.html): props open, defaultOpen, disabled
 - [ui-field](https://fewui-kit.pages.dev/kit/components/ui-field.html): props title, subtitle, card, size, fill, icon, iconType, iconTone, iconTile
-- [ui-file](https://fewui-kit.pages.dev/kit/components/ui-file.html): props name, kind, size, icon, iconType, color, basenameOnly, hideLabel
+- [ui-file](https://fewui-kit.pages.dev/kit/components/ui-file.html): props name, kind, size, icon, iconType, color, basenameOnly, hideLabel, description, src, interactive
 - [ui-icon](https://fewui-kit.pages.dev/kit/components/ui-icon.html): props name, type, size, showAccessibleName
 - [ui-icon-tile](https://fewui-kit.pages.dev/kit/components/ui-icon-tile.html): props icon, iconType, color, variant, hex, size, shape
 - [ui-kbd](https://fewui-kit.pages.dev/kit/components/ui-kbd.html): props keys, size
