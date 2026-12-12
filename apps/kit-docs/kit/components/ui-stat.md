@@ -5,7 +5,7 @@ outline: [2, 3]
 
 # ui-stat
 
-Metrik: değişim yüzdesi (azalmanın iyi olduğu metrikte `invert-trend`), kutusuz ikon karolu görünüm ve yükleniyor durumu.
+Metrik: değişim yüzdesi (azalmanın iyi olduğu metrikte `invert-trend`), kutusuz ikon karolu görünüm, yükleniyor durumu ve sekme gibi seçilen kartlar (`selected`).
 
 Used with: [`ui-stat-group`](./ui-stat-group)
 
@@ -52,12 +52,46 @@ Used with: [`ui-stat-group`](./ui-stat-group)
       </ui-stat>
       <ui-stat variant="plain" size="md" icon-tile title="Paket" icon="motorcycle" loading />
     </ui-stat-group>
+
+    <!-- Sekme gibi metrik: seçilen kartın ayrıntısı altta açılır (aria-pressed). -->
+    <ui-stat-group :columns="2" aria-label="Kasa">
+      <ui-stat
+        title="Gelir"
+        icon="arrow-down-left"
+        color="success"
+        value="₺32.400"
+        :change="6.2"
+        change-label="dünden"
+        interactive
+        :selected="view === 'income'"
+        @click="view = 'income'"
+      >
+        48 işlem
+      </ui-stat>
+      <ui-stat
+        title="Gider"
+        icon="arrow-up-right"
+        color="danger"
+        value="₺9.870"
+        :change="-3"
+        invert-trend
+        change-label="dünden"
+        interactive
+        :selected="view === 'expense'"
+        @click="view = 'expense'"
+      >
+        12 kalem
+      </ui-stat>
+    </ui-stat-group>
   </div>
 </template>
 
 <script>
 export default {
   name: 'StatExample',
+  data() {
+    return { view: 'income' }
+  },
 }
 </script>
 ```
@@ -84,6 +118,7 @@ Registered globally as `<ui-stat>` by `app.use(UiLib)`. Local import: `import { 
 | `size` | `'lg'` | `"lg"` | Değer ölçüsü: sm 18px · md 20px · lg 24px |
 | `interactive` | `boolean` | `false` | Kart tıklanabilir (`click` yayar; Enter / Space ile de çalışır) |
 | `loading` | `boolean` | `false` |  |
+| `selected` | `boolean` | `null` | Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok. |
 
 ## Events
 

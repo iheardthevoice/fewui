@@ -6535,6 +6535,16 @@
     @apply border-border;
   }
 
+  /** Seçili metrik (sekme gibi kartlar): seçim dili — soluk primary zemin, primary başlık / ikon. */
+  .ui-stat--selected > .ui-field--card,
+  .ui-stat--selected.ui-stat--interactive:hover > .ui-field--card {
+    @apply [background-color:var(--primary-soft)] [border-color:color-mix(in_oklab,var(--primary)_35%,transparent)];
+  }
+
+  .ui-stat--selected .ui-field__title {
+    @apply [color:var(--ui-selected-fg)];
+  }
+
   /** Kutusuz metrik: tıklanabilirken başlık ön plana çıkar. */
   .ui-stat--plain.ui-stat--interactive {
     @apply rounded-xl;

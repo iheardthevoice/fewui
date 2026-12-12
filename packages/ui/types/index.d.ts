@@ -1587,6 +1587,8 @@ export interface StatProps {
   /** Kart tıklanabilir (`click` yayar; Enter / Space ile de çalışır) */
   interactive?: boolean
   loading?: boolean
+  /** Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok. */
+  selected?: boolean
   'onClick'?: (...args: any[]) => any
 }
 

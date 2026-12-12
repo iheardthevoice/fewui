@@ -5,7 +5,7 @@ outline: [2, 3]
 
 # ui-stat-group
 
-Metrik: değişim yüzdesi (azalmanın iyi olduğu metrikte `invert-trend`), kutusuz ikon karolu görünüm ve yükleniyor durumu.
+Metrik: değişim yüzdesi (azalmanın iyi olduğu metrikte `invert-trend`), kutusuz ikon karolu görünüm, yükleniyor durumu ve sekme gibi seçilen kartlar (`selected`).
 
 Used with: [`ui-stat`](./ui-stat)
 
@@ -52,12 +52,46 @@ Used with: [`ui-stat`](./ui-stat)
       </ui-stat>
       <ui-stat variant="plain" size="md" icon-tile title="Paket" icon="motorcycle" loading />
     </ui-stat-group>
+
+    <!-- Sekme gibi metrik: seçilen kartın ayrıntısı altta açılır (aria-pressed). -->
+    <ui-stat-group :columns="2" aria-label="Kasa">
+      <ui-stat
+        title="Gelir"
+        icon="arrow-down-left"
+        color="success"
+        value="₺32.400"
+        :change="6.2"
+        change-label="dünden"
+        interactive
+        :selected="view === 'income'"
+        @click="view = 'income'"
+      >
+        48 işlem
+      </ui-stat>
+      <ui-stat
+        title="Gider"
+        icon="arrow-up-right"
+        color="danger"
+        value="₺9.870"
+        :change="-3"
+        invert-trend
+        change-label="dünden"
+        interactive
+        :selected="view === 'expense'"
+        @click="view = 'expense'"
+      >
+        12 kalem
+      </ui-stat>
+    </ui-stat-group>
   </div>
 </template>
 
 <script>
 export default {
   name: 'StatExample',
+  data() {
+    return { view: 'income' }
+  },
 }
 </script>
 ```

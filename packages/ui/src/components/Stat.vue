@@ -3,6 +3,7 @@
     :class="rootClass"
     :role="interactive ? 'button' : undefined"
     :tabindex="interactive ? 0 : undefined"
+    :aria-pressed="interactive && selected != null ? String(Boolean(selected)) : undefined"
     :aria-busy="loading ? 'true' : undefined"
     v-bind="passthroughAttrs"
     @click="onActivate"
@@ -169,6 +170,14 @@ export default {
       type: Boolean,
       default: false,
     },
+    /**
+     * Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte
+     * `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok.
+     */
+    selected: {
+      type: Boolean,
+      default: null,
+    },
   },
   emits: ['click'],
   computed: {
@@ -178,6 +187,7 @@ export default {
         this.variant === 'surface' ? 'ui-surface ui-stat--surface' : '',
         this.variant === 'plain' ? 'ui-stat--plain' : '',
         this.interactive ? 'ui-stat--interactive' : '',
+        this.selected ? 'ui-stat--selected' : '',
         this.$attrs.class,
       )
     },

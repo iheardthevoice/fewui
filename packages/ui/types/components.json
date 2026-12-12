@@ -6243,6 +6243,13 @@
         "required": false,
         "default": "false",
         "description": ""
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "required": false,
+        "default": "null",
+        "description": "Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok."
       }
     ],
     "events": [

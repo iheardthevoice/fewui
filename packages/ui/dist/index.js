@@ -9778,6 +9778,14 @@ const bf = /* @__PURE__ */ x(nf, [["render", gf]]), yf = U, vf = ["primary", "se
     loading: {
       type: Boolean,
       default: !1
+    },
+    /**
+     * Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte
+     * `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok.
+     */
+    selected: {
+      type: Boolean,
+      default: null
     }
   },
   emits: ["click"],
@@ -9788,6 +9796,7 @@ const bf = /* @__PURE__ */ x(nf, [["render", gf]]), yf = U, vf = ["primary", "se
         this.variant === "surface" ? "ui-surface ui-stat--surface" : "",
         this.variant === "plain" ? "ui-stat--plain" : "",
         this.interactive ? "ui-stat--interactive" : "",
+        this.selected ? "ui-stat--selected" : "",
         this.$attrs.class
       );
     },
@@ -9841,7 +9850,7 @@ const bf = /* @__PURE__ */ x(nf, [["render", gf]]), yf = U, vf = ["primary", "se
       !this.interactive || this.loading || this.$emit("click", e);
     }
   }
-}, xf = ["role", "tabindex", "aria-busy"], wf = {
+}, xf = ["role", "tabindex", "aria-pressed", "aria-busy"], wf = {
   key: 0,
   class: "ui-stat-value-skeleton"
 }, Sf = {
@@ -9860,6 +9869,7 @@ function If(e, t, i, n, s, r) {
     class: r.rootClass,
     role: i.interactive ? "button" : void 0,
     tabindex: i.interactive ? 0 : void 0,
+    "aria-pressed": i.interactive && i.selected != null ? String(!!i.selected) : void 0,
     "aria-busy": i.loading ? "true" : void 0
   }, r.passthroughAttrs, {
     onClick: t[0] || (t[0] = (...d) => r.onActivate && r.onActivate(...d)),

@@ -25,6 +25,7 @@
       label="Alerjenler"
       description="QR menüde ürünün altında gösterilir."
     >
+      <!-- Ardışık seçili satırlar (Gluten, Süt) tek blok: iç köşeler düz, arada ince ayraç. -->
       <ui-select
         v-model="allergens"
         :options="allergenOptions"
