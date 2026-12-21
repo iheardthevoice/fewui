@@ -4,7 +4,7 @@ title: Components
 
 # Components
 
-fewui registers **103** global `ui-*` components. Every page lists props, events and slots generated from the component source, and most include a live example with copy-paste code.
+fewui registers **104** global `ui-*` components. Every page lists props, events and slots generated from the component source, and most include a live example with copy-paste code.
 
 ## Actions
 
@@ -36,4 +36,4 @@ fewui registers **103** global `ui-*` components. Every page lists props, events
 
 ## Other
 
-[`ui-list-group`](./ui-list-group) · [`ui-number-stepper`](./ui-number-stepper) · [`ui-title-menu`](./ui-title-menu)
+[`ui-list-group`](./ui-list-group) · [`ui-media-viewer`](./ui-media-viewer) · [`ui-number-stepper`](./ui-number-stepper) · [`ui-title-menu`](./ui-title-menu)

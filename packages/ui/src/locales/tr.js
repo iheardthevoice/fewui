@@ -134,6 +134,16 @@ export default {
       next: 'Sonraki görsel',
       counter: '{current} / {total}',
     },
+    mediaViewer: {
+      aria: 'Medya görüntüleyici',
+      prev: 'Önceki',
+      next: 'Sonraki',
+      counter: '{current} / {total}',
+      zoomIn: 'Yakınlaştır',
+      zoomOut: 'Uzaklaştır',
+      thumbnails: 'Tüm öğeler',
+      noPreview: 'Bu dosya burada önizlenemiyor.',
+    },
     photos: {
       more: '+{count}',
     },

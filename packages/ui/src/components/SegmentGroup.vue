@@ -6,6 +6,7 @@
     v-bind="{ ...passthroughAttrs, ...indicatorRootAttrs }"
     :data-overflowing="isScrollable && overflowing != null ? String(overflowing) : undefined"
     @keydown="onRadioKeydown"
+    @pointerdown="onIndicatorPointerDown"
   >
     <span
       v-if="indicatorEnabled"
@@ -126,6 +127,13 @@ export default {
     },
     indicatorSelector() {
       return '.ui-segment--selected'
+    },
+    indicatorItemSelector() {
+      return '.ui-segment'
+    },
+    /** Basılı tutup sürükleyerek seçme yalnız yatay grupta. */
+    indicatorDraggable() {
+      return this.direction !== 'vertical'
     },
     isScrollable() {
       return this.scrollable === true && this.direction !== 'vertical'

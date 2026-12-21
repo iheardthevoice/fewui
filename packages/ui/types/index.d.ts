@@ -1172,6 +1172,26 @@ export interface PhotosProps {
 
 export declare const Photos: DefineComponent<PhotosProps>
 
+export interface MediaViewerProps {
+  /** Görünürlük (`v-model:open`). */
+  open?: boolean
+  /** Gösterilecek öğeler; sıra gezinme sırasıdır. */
+  items?: unknown[]
+  /** Açık öğenin sırası (`v-model:index`). */
+  index?: number
+  /** Birden fazla öğede alt küçük resim şeridi. */
+  showThumbnails?: boolean
+  /** Görsel yakınlaştırma üst sınırı (1 = kapalı). */
+  maxZoom?: number
+  /** Erişilebilir ad; boşsa "Medya görüntüleyici". */
+  ariaLabel?: string
+  'onUpdate:open'?: (...args: any[]) => any
+  'onUpdate:index'?: (...args: any[]) => any
+  'onAfterLeave'?: (...args: any[]) => any
+}
+
+export declare const MediaViewer: DefineComponent<MediaViewerProps>
+
 export interface PinProps {
   /** Tam kod — `v-model` */
   modelValue?: string
@@ -1582,7 +1602,7 @@ export interface StatProps {
   invertTrend?: boolean
   /** `soft`: kart içi dolgulu kutu · `surface`: sayfa üzerinde kart yüzeyi · `plain`: kutusuz */
   variant?: 'soft' | 'surface' | 'plain'
-  /** Değer ölçüsü: sm 18px · md 20px · lg 24px */
+  /** Değer ölçüsü (tavan): sm 16px · md 20px · lg 24px; dar kartta genişliğe göre küçülür */
   size?: 'lg'
   /** Kart tıklanabilir (`click` yayar; Enter / Space ile de çalışır) */
   interactive?: boolean
@@ -1864,6 +1884,8 @@ export declare function applyUiTheme(
   options?: { mode?: UiThemeModePreference; overrides?: UiThemeOverrides; inline?: boolean; root?: string | HTMLElement; transition?: boolean },
 ): Record<string, string>
 
+export declare function getAppliedUiTheme(...args: any[]): any
+
 export declare function setUiThemeMode(
   mode: UiThemeModePreference,
   target?: string | HTMLElement,
@@ -2047,6 +2069,10 @@ export declare function resolveControlSize(...args: any[]): any
 export declare function resolveUiText(ctx: unknown, key: string, fallback: string): string
 
 export declare function pickPassthroughAttrs(...args: any[]): any
+
+export declare const MEDIA_KINDS: readonly string[]
+
+export declare function resolveMediaKind(...args: any[]): any
 
 export declare const CONTROL_SIZES: readonly string[]
 
@@ -2263,6 +2289,8 @@ declare module 'vue' {
     UiPhoto: typeof Photo
     'ui-photos': typeof Photos
     UiPhotos: typeof Photos
+    'ui-media-viewer': typeof MediaViewer
+    UiMediaViewer: typeof MediaViewer
     'ui-pin': typeof Pin
     UiPin: typeof Pin
     'ui-popover': typeof Popover

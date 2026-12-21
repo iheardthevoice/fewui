@@ -450,6 +450,10 @@
         "link": "/kit/components/ui-list-group"
       },
       {
+        "text": "ui-media-viewer",
+        "link": "/kit/components/ui-media-viewer"
+      },
+      {
         "text": "ui-number-stepper",
         "link": "/kit/components/ui-number-stepper"
       },

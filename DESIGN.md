@@ -164,6 +164,10 @@ Kart gövdesi (`ui-card-body`) varsayılan olarak bu tabanı kullanır.
 
 **Katman sırası:** dialog ve sheet açılınca altta açık kalan popover, dropdown ve select kapanır; arkada etkileşimli kalmazlar. Dialog içinden açılan yüzen katman her zaman dialogun üstündedir. Sıra `src/theme/overlay-stack.js` kaydından gelir (taban: dialog 400, onay 420, popover 450, toast 500).
 
+**Segment ve segmented sekme basılı tutulup sürüklenir (Liquid Glass):** `ui-segment-group` ve `ui-tabs variant="segmented"` yatay şeridinde seçili öğeye basınca kayan zemin büyür (şerit taşmıyorsa dışına taşar); parmak yatayda kayınca zemin parmağı izler, bırakılan öğe seçilir (sekme, segment ya da `to` bağlantısı aynı tıklama yolundan). Kısa dokunuş normal seçimdir; dikey hareket sayfayı kaydırır. Kaydırılan şeritte sürükleme yalnız seçili öğeden başlar, diğer öğeler şeridi kaydırır. Dikey düzende ve `animated` kapalıyken yoktur.
+
+**Medya önizlemesi tam ekrandır (`ui-media-viewer`):** görsel, video, ses, PDF ve ek dosyası dialog içinde küçük kutuda gösterilmez; dokununca tam ekran görüntüleyici açılır. Her temada koyu zemindir. Birden fazla öğe varsa kaydırarak (fare: oklar, ← →) gezilir, altta küçük resim şeridi durur. Görsel iki parmakla, çift dokunuşla veya tekerlekle yakınlaştırılır; aşağı çekmek kapatır, tek dokunuş çubukları gizler. Kayda özgü eylemler (Aç, Kaldır) başlığın sağında ikon düğmedir (`#actions`); önizlenemeyen dosyada `#fallback` içinde "Aç" birincil düğmesi olur. `ui-photo` / `ui-photos` önizlemesi de budur.
+
 **Tablo:** gövde hücresindeki metin dar ekranda `...` ile kaybolmaz, satır kırar. Başlık satırı tek satır kalır; sığmayan başlıkta tam metin üzerine gelince görünür.
 
 ---

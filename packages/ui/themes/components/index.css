@@ -26,4 +26,5 @@
 @import "./parts/touch.css";
 @import "./parts/dialog-sheet-actions.css";
 @import "./parts/toast-placement.css";
+@import "./parts/media-viewer.css";
 @import "./overrides.css";

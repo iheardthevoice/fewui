@@ -115,7 +115,7 @@ Registered globally as `<ui-stat>` by `app.use(UiLib)`. Local import: `import { 
 | `change-label` | `string` | `""` | Değişimin yanındaki nötr açıklama, ör. “(₺1.250)” veya “dünden” |
 | `invert-trend` | `boolean` | `false` | Azalış iyi (gider, iptal, bekleme süresi) |
 | `variant` | `'soft' \| 'surface' \| 'plain'` | `"soft"` | `soft`: kart içi dolgulu kutu · `surface`: sayfa üzerinde kart yüzeyi · `plain`: kutusuz |
-| `size` | `'lg'` | `"lg"` | Değer ölçüsü: sm 18px · md 20px · lg 24px |
+| `size` | `'lg'` | `"lg"` | Değer ölçüsü (tavan): sm 16px · md 20px · lg 24px; dar kartta genişliğe göre küçülür |
 | `interactive` | `boolean` | `false` | Kart tıklanabilir (`click` yayar; Enter / Space ile de çalışır) |
 | `loading` | `boolean` | `false` |  |
 | `selected` | `boolean` | `null` | Seçili metrik (sekme gibi kullanılan kartlar: Gelir / Gider). `interactive` ile birlikte `aria-pressed` taşır; seçim dili (soluk primary zemin) uygulanır. Varsayılan `null`: seçim yok. |

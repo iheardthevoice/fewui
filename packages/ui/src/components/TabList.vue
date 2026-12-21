@@ -6,6 +6,7 @@
     :aria-orientation="ariaOrientation"
     v-bind="{ ...passthroughAttrs, ...indicatorRootAttrs }"
     @keydown="onKeydown"
+    @pointerdown="onIndicatorPointerDown"
   >
     <span
       v-if="indicatorEnabled"
@@ -46,6 +47,13 @@ export default {
     },
     indicatorSelector() {
       return '.ui-tab-trigger--segmented-selected'
+    },
+    indicatorItemSelector() {
+      return '.ui-tab-trigger--segmented'
+    },
+    /** Basılı tutup sürükleyerek seçme yalnız yatay şeritte. */
+    indicatorDraggable() {
+      return this.uiTabs?.orientation !== 'vertical'
     },
     indicatorPersistKey() {
       return this.uiTabs?.indicatorKey || ''

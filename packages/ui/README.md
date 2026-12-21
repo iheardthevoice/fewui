@@ -56,7 +56,7 @@ Stil zinciri (Tailwind v4 uygulamalarda):
 
 ## Bileşenler (global)
 
-ActionCard, ActionCardList, ActionGroup, AiButton, Alert, Avatar, AvatarGroup, Badge, Button, Card, Checkbox, CheckboxGroup, ChipGroup, ColorPicker, ConfirmDialog, CurrencyInput, DatePicker, DateRangePicker, Dialog, Divider, Dropdown, Empty, Field, File, FilterChip, FormRow, Icon, IconPicker, IconTile, Input, Intro, List, ListItem, Menu, MenuGroup, MenuItem, MenuNav, Password, Phone, Photo, Photos, Pin, Popover, Progress, Radio, RadioGroup, Section, Segment, SegmentGroup, Select, SidebarItem, Skeleton, Slider, Stat, StatGroup, Stepper, Switch, Table (+ alt parçalar), Tabs, TabList, TabTrigger, TabPanel, Tag, TimePicker, Toast, Toolbar, Tooltip.
+ActionCard, ActionCardList, ActionGroup, AiButton, Alert, Avatar, AvatarGroup, Badge, Button, Card, Checkbox, CheckboxGroup, ChipGroup, ColorPicker, ConfirmDialog, CurrencyInput, DatePicker, DateRangePicker, Dialog, Divider, Dropdown, Empty, Field, File, FilterChip, FormRow, Icon, IconPicker, IconTile, Input, Intro, List, ListItem, Menu, MenuGroup, MenuItem, MenuNav, MediaViewer, Password, Phone, Photo, Photos, Pin, Popover, Progress, Radio, RadioGroup, Section, Segment, SegmentGroup, Select, SidebarItem, Skeleton, Slider, Stat, StatGroup, Stepper, Switch, Table (+ alt parçalar), Tabs, TabList, TabTrigger, TabPanel, Tag, TimePicker, Toast, Toolbar, Tooltip.
 
 0.1.0 ile eklenenler: Accordion (+ AccordionItem), Breadcrumb (+ BreadcrumbItem), Chart, Collapsible, Command, ContextMenu, HoverCard, Kbd, Menubar, Pagination, ResizableGroup / ResizablePanel / ResizableHandle, ScrollArea.
 

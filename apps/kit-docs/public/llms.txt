@@ -1,6 +1,6 @@
 # fewui
 
-> Vue 3 design system: 103 globally registered `ui-*` components, theme packages, Tailwind v4 component styles. Plain JavaScript (Options API) with generated TypeScript declarations.
+> Vue 3 design system: 104 globally registered `ui-*` components, theme packages, Tailwind v4 component styles. Plain JavaScript (Options API) with generated TypeScript declarations.
 
 Rules that apply everywhere: never put appearance classes on a `ui-*` component (use props); `color` is the tone (primary, secondary, success, warning, info, danger) and `variant` is the visual style; visibility is `open` + `update:open`; form controls go inside `ui-form-row`.
 
@@ -136,5 +136,6 @@ Rules that apply everywhere: never put appearance classes on a `ui-*` component 
 ## Other
 
 - [ui-list-group](https://fewui-kit.pages.dev/kit/components/ui-list-group.html): props label, footer, ariaLabel
+- [ui-media-viewer](https://fewui-kit.pages.dev/kit/components/ui-media-viewer.html): props open, items, index, showThumbnails, maxZoom, ariaLabel
 - [ui-number-stepper](https://fewui-kit.pages.dev/kit/components/ui-number-stepper.html): props modelValue, min, max, step, size, disabled, ariaLabel, decreaseLabel, increaseLabel
 - [ui-title-menu](https://fewui-kit.pages.dev/kit/components/ui-title-menu.html): props title, items, suffixIcon, suffixIconColor, ariaLabel

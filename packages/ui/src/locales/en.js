@@ -125,6 +125,16 @@ export default {
       next: 'Next photo',
       counter: '{current} / {total}',
     },
+    mediaViewer: {
+      aria: 'Media viewer',
+      prev: 'Previous',
+      next: 'Next',
+      counter: '{current} / {total}',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      thumbnails: 'All items',
+      noPreview: "This file can't be previewed here.",
+    },
     photos: {
       more: '+{count}',
     },

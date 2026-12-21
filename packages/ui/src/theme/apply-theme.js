@@ -200,6 +200,17 @@ export function applyUiTheme(theme, options = {}) {
 }
 
 /**
+ * Kökte `applyUiTheme` ile uygulanmış tema paketi; uygulanmadıysa `null`.
+ * Kendi modunu zorlayan katmanlar (ör. her zaman koyu `ui-media-viewer`) token'ları bununla hesaplar.
+ * @param {string|HTMLElement} [rootInput]
+ * @returns {ThemePackage|null}
+ */
+export function getAppliedUiTheme(rootInput) {
+  const root = resolveRoot(rootInput)
+  return (root && ROOT_STATE.get(root)?.theme) || null
+}
+
+/**
  * Aktif modu değiştirir; kökte `applyUiTheme` ile uygulanmış tema varsa o moda göre yeniden uygular.
  * `system` cihazın açık / koyu ayarını izler ve ayar değiştikçe kendiliğinden güncellenir.
  * @param {UiThemeModePreference} mode

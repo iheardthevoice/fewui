@@ -19,84 +19,24 @@
     />
   </div>
 
-  <Teleport to="body">
-    <Transition
-      name="ui-photo-preview"
-      appear
-    >
-      <div
-        v-if="previewOpen"
-        class="ui-photo-preview"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="previewAriaLabel"
-        @keydown="onPreviewKeydown"
-      >
-        <button
-          type="button"
-          class="ui-photo-preview__backdrop"
-          :aria-label="closeLabel"
-          @click="closePreview"
-        />
-        <div class="ui-photo-preview__panel">
-          <ui-button
-            type="button"
-            variant="solid"
-            color="secondary"
-            cubed
-            prefix-icon="xmark"
-            class="ui-photo-preview__close"
-            :aria-label="closeLabel"
-            @click="closePreview"
-          />
-          <ui-button
-            v-if="showPrev"
-            type="button"
-            variant="solid"
-            color="secondary"
-            cubed
-            prefix-icon="chevron-left"
-            class="ui-photo-preview__nav ui-photo-preview__nav--prev ui-icon--dir"
-            :aria-label="prevLabel"
-            @click.stop="goPrev"
-          />
-          <img
-            v-if="activeSrc"
-            :src="activeSrc"
-            :alt="activeAlt"
-            class="ui-photo-preview__img"
-          >
-          <ui-button
-            v-if="showNext"
-            type="button"
-            variant="solid"
-            color="secondary"
-            cubed
-            prefix-icon="chevron-right"
-            class="ui-photo-preview__nav ui-photo-preview__nav--next ui-icon--dir"
-            :aria-label="nextLabel"
-            @click.stop="goNext"
-          />
-          <p
-            v-if="counterLabel"
-            class="ui-photo-preview__counter"
-          >
-            {{ counterLabel }}
-          </p>
-        </div>
-      </div>
-    </Transition>
-  </Teleport>
+  <MediaViewer
+    v-model:open="previewOpen"
+    v-model:index="previewIndex"
+    :items="viewerItems"
+    :aria-label="previewAriaLabel"
+  />
 </template>
 
 <script>
 import { cn } from '../utils/cn.js'
-import { logicalArrowKey } from '../utils/direction.js'
+import MediaViewer from './MediaViewer.vue'
 
 const ASPECTS = ['square', 'video', 'auto']
 
+/** Fotoğraf ızgarası; dokununca tam ekran galeri (`ui-media-viewer`) açılır. */
 export default {
   name: 'Photos',
+  components: { MediaViewer },
   props: {
     items: {
       type: Array,
@@ -157,51 +97,17 @@ export default {
         this.overflowCount > 0 && count >= this.max ? 'ui-photos--has-overflow' : '',
       )
     },
-    activeItem() {
-      return this.normalizedItems[this.previewIndex] ?? null
-    },
-    activeSrc() {
-      return this.activeItem?.src ?? ''
-    },
-    activeAlt() {
-      return this.activeItem?.alt || this.$t('ui.photo.fallbackAlt')
-    },
-    showPrev() {
-      return this.normalizedItems.length > 1 && this.previewIndex > 0
-    },
-    showNext() {
-      return this.normalizedItems.length > 1 && this.previewIndex < this.normalizedItems.length - 1
-    },
-    counterLabel() {
-      if (this.normalizedItems.length <= 1) return ''
-      return this.$t('ui.photo.counter', {
-        current: this.previewIndex + 1,
-        total: this.normalizedItems.length,
-      })
-    },
-    closeLabel() {
-      return this.$t('ui.dialog.close')
-    },
-    prevLabel() {
-      return this.$t('ui.photo.prev')
-    },
-    nextLabel() {
-      return this.$t('ui.photo.next')
+    viewerItems() {
+      return this.normalizedItems.map((item) => ({
+        key: item.key ?? item.src,
+        src: item.src,
+        type: 'image',
+        alt: item.alt || this.$t('ui.photo.fallbackAlt'),
+      }))
     },
     previewAriaLabel() {
       return this.$t('ui.photo.previewAria')
     },
-  },
-  watch: {
-    previewOpen(open) {
-      if (typeof document === 'undefined') return
-      document.body.style.overflow = open ? 'hidden' : ''
-    },
-  },
-  beforeUnmount() {
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = ''
-    }
   },
   methods: {
     openPreviewAt(index) {
@@ -211,26 +117,6 @@ export default {
     },
     closePreview() {
       this.previewOpen = false
-    },
-    goPrev() {
-      if (this.showPrev) this.previewIndex -= 1
-    },
-    goNext() {
-      if (this.showNext) this.previewIndex += 1
-    },
-    onPreviewKeydown(event) {
-      // RTL’de önceki / sonraki düğmeleri yer değiştirir; oklar görsel yönü izler.
-      const arrow = logicalArrowKey(event.key, event.currentTarget)
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        this.closePreview()
-      } else if (arrow === 'ArrowLeft') {
-        event.preventDefault()
-        this.goPrev()
-      } else if (arrow === 'ArrowRight') {
-        event.preventDefault()
-        this.goNext()
-      }
     },
   },
 }

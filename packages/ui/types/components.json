@@ -4516,6 +4516,75 @@
     "slots": []
   },
   {
+    "tag": "ui-media-viewer",
+    "name": "MediaViewer",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Görünürlük (`v-model:open`)."
+      },
+      {
+        "name": "items",
+        "type": "unknown[]",
+        "required": false,
+        "default": "[]",
+        "description": "Gösterilecek öğeler; sıra gezinme sırasıdır."
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Açık öğenin sırası (`v-model:index`)."
+      },
+      {
+        "name": "showThumbnails",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Birden fazla öğede alt küçük resim şeridi."
+      },
+      {
+        "name": "maxZoom",
+        "type": "number",
+        "required": false,
+        "default": "4",
+        "description": "Görsel yakınlaştırma üst sınırı (1 = kapalı)."
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "default": "\"\"",
+        "description": "Erişilebilir ad; boşsa \"Medya görüntüleyici\"."
+      }
+    ],
+    "events": [
+      "update:open",
+      "update:index",
+      "after-leave"
+    ],
+    "slots": [
+      {
+        "name": "fallback",
+        "props": [
+          "item",
+          "index"
+        ]
+      },
+      {
+        "name": "actions",
+        "props": [
+          "item",
+          "index"
+        ]
+      }
+    ]
+  },
+  {
     "tag": "ui-pin",
     "name": "Pin",
     "props": [
@@ -6228,7 +6297,7 @@
         "type": "'lg'",
         "required": false,
         "default": "\"lg\"",
-        "description": "Değer ölçüsü: sm 18px · md 20px · lg 24px"
+        "description": "Değer ölçüsü (tavan): sm 16px · md 20px · lg 24px; dar kartta genişliğe göre küçülür"
       },
       {
         "name": "interactive",

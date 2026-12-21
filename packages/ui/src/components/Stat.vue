@@ -155,7 +155,7 @@ export default {
       default: 'soft',
       validator: (v) => STAT_VARIANTS.includes(v),
     },
-    /** Değer ölçüsü: sm 18px · md 20px · lg 24px */
+    /** Değer ölçüsü (tavan): sm 16px · md 20px · lg 24px; dar kartta genişliğe göre küçülür */
     size: {
       type: String,
       default: 'lg',

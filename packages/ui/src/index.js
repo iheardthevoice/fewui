@@ -56,6 +56,7 @@ import Password from './components/Password.vue'
 import Phone from './components/Phone.vue'
 import Photo from './components/Photo.vue'
 import Photos from './components/Photos.vue'
+import MediaViewer from './components/MediaViewer.vue'
 import Pin from './components/Pin.vue'
 import Popover from './components/Popover.vue'
 import PriceDisplay from './components/PriceDisplay.vue'
@@ -121,6 +122,7 @@ export {
 } from './theme/google-fonts.js'
 export {
   applyUiTheme,
+  getAppliedUiTheme,
   setUiThemeMode,
   getUiThemeMode,
   resolveUiThemeMode,
@@ -207,6 +209,7 @@ export { createUiId, createUiIdFactory, resetUiIds } from './utils/ui-id.js'
 export { resolveControlSize } from './utils/control-size.js'
 export { resolveUiText } from './utils/resolve-ui-text.js'
 export { pickPassthroughAttrs } from './utils/pick-passthrough-attrs.js'
+export { MEDIA_KINDS, resolveMediaKind } from './utils/media-kind.js'
 export { CONTROL_SIZES, SCALE_SIZES, SIZE_SCALE } from './utils/sizes.js'
 export {
   UI_KEYBOARD_INSET_EVENT,
@@ -297,6 +300,7 @@ export {
   Phone,
   Photo,
   Photos,
+  MediaViewer,
   Pin,
   Popover,
   PriceDisplay,
@@ -419,6 +423,7 @@ const GLOBAL_COMPONENTS = [
   ['ui-phone', Phone],
   ['ui-photo', Photo],
   ['ui-photos', Photos],
+  ['ui-media-viewer', MediaViewer],
   ['ui-pin', Pin],
   ['ui-popover', Popover],
   ['ui-price-display', PriceDisplay],

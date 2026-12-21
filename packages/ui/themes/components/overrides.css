@@ -107,7 +107,7 @@
 
 /**
  * Overlay z-index — unlayered; @layer/components ve sabit chrome (tab bar, header) üstünde kalır.
- * Sıra: modal 400, onay 420, popover 450, photo 460, toast 500.
+ * Sıra: modal 400, onay 420, popover 450, medya görüntüleyici 460, toast 500.
  */
 .ui-dialog-root {
   @apply fixed inset-0 z-[400];
@@ -127,8 +127,8 @@
   @apply z-[450];
 }
 
-/** Lightbox — popover üstünde; toast altında */
-.ui-photo-preview {
+/** Lightbox — popover üstünde; toast altında (gerçek değer overlay kaydından inline gelir). */
+.ui-media-viewer {
   @apply z-[460];
 }
 
@@ -306,4 +306,13 @@
  */
 .ui-field--sm .ui-field__value > .ui-button[data-variant='link'] {
   @apply h-auto min-h-0 px-0 py-0 text-sm leading-5;
+}
+
+/**
+ * Pasif bağlantı düğmesi: bağlantı renginde kalınca tıklanabilir sanılıyordu (ör. "Yeniden gönder (117s)").
+ * Katmansız — `text-primary` / `opacity-50` utility'leri `@layer components`'ı ezer.
+ */
+.ui-button[data-variant='link']:disabled:not([aria-busy='true']) {
+  color: var(--muted-foreground);
+  opacity: 1;
 }
