@@ -209,3 +209,16 @@ describe('tasarım token dışa aktarımı', () => {
     expect(TOKEN_LAYERS.component).toContain('--primary-soft')
   })
 })
+
+describe('sekme tema değişkenleri', () => {
+  it('README listesindeki her değişken bileşen stilinde yedek değerle okunur', () => {
+    const css = readFileSync(join(themesDir, 'components/layer.css'), 'utf8')
+    const names = [
+      ...['bg', 'border', 'radius', 'shadow', 'item-radius', 'fill', 'fill-shadow', 'fg', 'hover-fg', 'selected-fg'],
+      ...['size', 'weight', 'tracking', 'transform', 'font'].map((name) => `label-${name}`),
+    ]
+    for (const name of names) expect(css, name).toMatch(new RegExp(`var\\(--ui-tabs-${name},`))
+    // Yedeksiz okuma, değişkeni vermeyen temalarda görünümü bozar.
+    expect(css).not.toMatch(/var\(--ui-tabs-[a-z-]+\)/)
+  })
+})

@@ -3578,10 +3578,14 @@
     @apply shrink-0;
   }
 
+  /**
+   * Tema değişkenleri (`--ui-tabs-*`) — segmentli sekmenin biçimi temadan değişir; verilmezse bugünkü hap
+   * görünümü. Liste: `themes/README.md` § Bileşen değişkenleri.
+   */
   /** Tabs — segmented: `--ui-tab-h-*` (button’dan bir kademe büyük); içerik kadar genişlik */
   .ui-tab-list--horizontal.ui-tab-list--segmented {
     /* Sekme izi segmentten farklı: iç boşluk (p-1) — seçili sekme izin içinde ayrı bir hap. Kenarlık iç gölge. */
-    @apply inline-flex box-border w-auto max-w-full min-w-0 flex-row flex-nowrap items-stretch gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-full border-0 [box-shadow:inset_0_0_0_1px_var(--border)] bg-surface p-1 ui-scrollbar-none h-[var(--ui-tab-h-md)] min-h-[var(--ui-tab-h-md)] [-webkit-overflow-scrolling:touch];
+    @apply inline-flex box-border w-auto max-w-full min-w-0 flex-row flex-nowrap items-stretch gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--ui-tabs-radius,9999px)] border-0 [box-shadow:var(--ui-tabs-shadow,inset_0_0_0_1px_var(--ui-tabs-border,var(--border)))] [background:var(--ui-tabs-bg,var(--surface-bg,var(--surface)))] p-1 ui-scrollbar-none h-[var(--ui-tab-h-md)] min-h-[var(--ui-tab-h-md)] [-webkit-overflow-scrolling:touch];
   }
 
   /** Button ile aynı hizada — `--ui-control-h-*` */
@@ -3674,7 +3678,7 @@
   }
 
   .ui-tabs--segmented-sm .ui-tab-trigger--segmented .ui-tab-trigger-label {
-    @apply text-[0.6875rem] leading-none;
+    @apply text-[length:var(--ui-tabs-label-size,0.6875rem)] leading-none;
   }
 
   .ui-tabs--segmented-sm .ui-tab-trigger-badge {
@@ -3690,11 +3694,11 @@
   }
 
   .ui-tabs--segmented-lg .ui-tab-trigger--segmented .ui-tab-trigger-label {
-    @apply text-xs leading-none;
+    @apply text-[length:var(--ui-tabs-label-size,var(--text-xs))] leading-none;
   }
 
   .ui-tab-trigger--segmented {
-    @apply relative flex h-full min-h-0 min-w-0 cursor-pointer select-none flex-col items-center justify-center gap-0.5 rounded-full border-0 bg-transparent px-1.5 py-0 outline-none transition-[color,background-color,background-image,box-shadow] duration-200 ease-out;
+    @apply relative flex h-full min-h-0 min-w-0 cursor-pointer select-none flex-col items-center justify-center gap-0.5 rounded-[var(--ui-tabs-item-radius,9999px)] border-0 bg-transparent px-1.5 py-0 outline-none transition-[color,background-color,background-image,box-shadow] duration-200 ease-out;
   }
 
   .ui-tab-trigger-badge {
@@ -3718,27 +3722,27 @@
   }
 
   .ui-tab-trigger--segmented:not(.ui-tab-trigger--segmented-selected):not(:disabled) .ui-tab-trigger-icon .ui-icon {
-    @apply text-base-600;
+    @apply [color:var(--ui-tabs-fg,var(--base-600))];
   }
 
   .dark .ui-tab-trigger--segmented:not(.ui-tab-trigger--segmented-selected):not(:disabled) .ui-tab-trigger-icon .ui-icon:not([data-ui-mode='light'] *) {
-    @apply text-muted-foreground;
+    @apply [color:var(--ui-tabs-fg,var(--muted-foreground))];
   }
 
   .ui-tab-trigger--segmented .ui-tab-trigger-label {
-    @apply min-w-0 max-w-none whitespace-nowrap text-center text-[0.6875rem] font-medium leading-none tracking-tight text-base-600;
+    @apply min-w-0 max-w-none whitespace-nowrap text-center text-[length:var(--ui-tabs-label-size,0.6875rem)] leading-none [font-family:var(--ui-tabs-label-font,inherit)] [font-weight:var(--ui-tabs-label-weight,500)] [letter-spacing:var(--ui-tabs-label-tracking,-0.025em)] [text-transform:var(--ui-tabs-label-transform,none)] [color:var(--ui-tabs-fg,var(--base-600))];
   }
 
   .dark .ui-tab-trigger--segmented .ui-tab-trigger-label:not([data-ui-mode='light'] *) {
-    @apply text-muted-foreground;
+    @apply [color:var(--ui-tabs-fg,var(--muted-foreground))];
   }
 
   .ui-tab-trigger--segmented:hover:not(.ui-tab-trigger--segmented-selected):not(:disabled) .ui-tab-trigger-label {
-    @apply text-foreground;
+    @apply [color:var(--ui-tabs-hover-fg,var(--foreground))];
   }
 
   .ui-tab-trigger--segmented:hover:not(.ui-tab-trigger--segmented-selected):not(:disabled) .ui-tab-trigger-icon .ui-icon {
-    @apply text-foreground;
+    @apply [color:var(--ui-tabs-hover-fg,var(--foreground))];
   }
 
   .ui-tab-trigger--segmented:focus-visible {
@@ -3748,26 +3752,30 @@
 
   .ui-tab-trigger--segmented-selected {
     @apply ui-fill-primary-soft;
+    background: var(--ui-tabs-fill, var(--primary-soft));
+    box-shadow: var(--ui-tabs-fill-shadow, none);
   }
 
   .ui-tab-trigger--segmented-selected .ui-tab-trigger-label {
-    @apply [color:var(--ui-selected-fg)];
+    @apply [color:var(--ui-tabs-selected-fg,var(--ui-selected-fg))];
   }
 
   .ui-tab-trigger--segmented-selected .ui-tab-trigger-icon {
-    @apply [&_.ui-icon]:[color:var(--ui-selected-fg)];
+    @apply [&_.ui-icon]:[color:var(--ui-tabs-selected-fg,var(--ui-selected-fg))];
   }
 
   .dark .ui-tab-trigger--segmented-selected .ui-tab-trigger-label:not([data-ui-mode='light'] *) {
-    @apply [color:var(--ui-selected-fg)];
+    @apply [color:var(--ui-tabs-selected-fg,var(--ui-selected-fg))];
   }
 
   .dark .ui-tab-trigger--segmented-selected .ui-tab-trigger-icon .ui-icon:not([data-ui-mode='light'] *) {
-    @apply [color:var(--ui-selected-fg)];
+    @apply [color:var(--ui-tabs-selected-fg,var(--ui-selected-fg))];
   }
 
   .dark .ui-tab-trigger--segmented-selected:not([data-ui-mode='light'] *) {
     @apply ui-fill-primary-soft;
+    background: var(--ui-tabs-fill, var(--primary-soft));
+    box-shadow: var(--ui-tabs-fill-shadow, none);
   }
 
   /**
@@ -3805,7 +3813,7 @@
   }
 
   .ui-tabs--native-chrome .ui-tab-trigger--segmented .ui-tab-trigger-label {
-    @apply text-xs leading-none;
+    @apply text-[length:var(--ui-tabs-label-size,var(--text-xs))] leading-none;
   }
 
   .ui-tabs--native-chrome .ui-tab-trigger--segmented .ui-tab-trigger-icon .ui-icon {
@@ -3866,7 +3874,7 @@
   }
 
   .ui-tab-list--vertical.ui-tab-list--segmented {
-    @apply inline-flex box-border h-auto min-h-0 w-auto max-w-full min-w-0 shrink-0 flex-col flex-nowrap items-stretch gap-1 self-center overflow-y-auto overscroll-y-contain rounded-full border border-border bg-surface p-1 ui-scrollbar-none [-webkit-overflow-scrolling:touch];
+    @apply inline-flex box-border h-auto min-h-0 w-auto max-w-full min-w-0 shrink-0 flex-col flex-nowrap items-stretch gap-1 self-center overflow-y-auto overscroll-y-contain rounded-[var(--ui-tabs-radius,9999px)] border [border-color:var(--ui-tabs-border,var(--border))] [background:var(--ui-tabs-bg,var(--surface-bg,var(--surface)))] p-1 ui-scrollbar-none [-webkit-overflow-scrolling:touch];
   }
 
   .ui-tabs--inline-controls .ui-tab-list--vertical.ui-tab-list--segmented {
@@ -3895,7 +3903,7 @@
 
   /** Hücre: iz genişliğini doldurur (yan boşluk yok); yükseklik yatay iz yüksekliğiyle aynı. */
   .ui-tab-list--vertical.ui-tab-list--segmented .ui-tab-trigger--segmented {
-    @apply h-auto min-h-0 w-full min-w-0 max-w-none shrink-0 flex-none flex-col items-center justify-center gap-0.5 rounded-full px-1.5 py-0 h-[var(--ui-tab-h-md)] min-h-[var(--ui-tab-h-md)] max-h-[var(--ui-tab-h-md)];
+    @apply h-auto min-h-0 w-full min-w-0 max-w-none shrink-0 flex-none flex-col items-center justify-center gap-0.5 rounded-[var(--ui-tabs-item-radius,9999px)] px-1.5 py-0 h-[var(--ui-tab-h-md)] min-h-[var(--ui-tab-h-md)] max-h-[var(--ui-tab-h-md)];
   }
 
   .ui-tabs--segmented-sm .ui-tab-list--vertical.ui-tab-list--segmented {
@@ -3919,16 +3927,16 @@
   }
 
   .ui-tab-list--vertical.ui-tab-list--segmented .ui-tab-trigger--segmented .ui-tab-trigger-label {
-    @apply max-w-full truncate whitespace-nowrap text-center text-[0.6875rem] leading-none tracking-tight;
+    @apply max-w-full truncate whitespace-nowrap text-center text-[length:var(--ui-tabs-label-size,0.6875rem)] leading-none [letter-spacing:var(--ui-tabs-label-tracking,-0.025em)];
   }
 
   /** Dikey + yalnız ikon: kare hücreler */
   .ui-tabs--icon-only .ui-tab-list--vertical.ui-tab-list--segmented {
-    @apply w-auto items-center gap-1 rounded-full p-1;
+    @apply w-auto items-center gap-1 rounded-[var(--ui-tabs-radius,9999px)] p-1;
   }
 
   .ui-tabs--icon-only .ui-tab-list--vertical.ui-tab-list--segmented .ui-tab-trigger--segmented {
-    @apply aspect-square size-[var(--ui-control-h-md)] h-[var(--ui-control-h-md)] w-[var(--ui-control-h-md)] min-h-[var(--ui-control-h-md)] min-w-[var(--ui-control-h-md)] max-h-[var(--ui-control-h-md)] max-w-[var(--ui-control-h-md)] flex-col items-center justify-center self-center rounded-full px-0 py-0;
+    @apply aspect-square size-[var(--ui-control-h-md)] h-[var(--ui-control-h-md)] w-[var(--ui-control-h-md)] min-h-[var(--ui-control-h-md)] min-w-[var(--ui-control-h-md)] max-h-[var(--ui-control-h-md)] max-w-[var(--ui-control-h-md)] flex-col items-center justify-center self-center rounded-[var(--ui-tabs-item-radius,9999px)] px-0 py-0;
   }
 
   .ui-tabs--segmented-sm.ui-tabs--icon-only .ui-tab-list--vertical.ui-tab-list--segmented .ui-tab-trigger--segmented {
@@ -6673,34 +6681,53 @@
 
   .ui-selection-indicator-fill {
     @apply block size-full rounded-[var(--ui-indicator-radius,9999px)] ui-fill-primary-soft;
-    transition: transform 240ms var(--ui-indicator-ease);
+  }
+
+  /** Sekme şeridinde gösterge sekme temasını izler (`--ui-tabs-fill`); segment grubu etkilenmez. */
+  .ui-tab-list--indicator .ui-selection-indicator-fill {
+    background: var(--ui-tabs-fill, var(--primary-soft));
+    box-shadow: var(--ui-tabs-fill-shadow, none);
   }
 
   /**
-   * Basılı tut / sürükle (Liquid Glass): seçili öğeye basınca zemin büyür; sürüklerken parmağı izler
-   * (konum anlık, genişlik altındaki öğeye yumuşak geçer), bırakınca seçilen öğeye oturur.
+   * Basılı tut / sürükle (Liquid Glass) — konum, genişlik ve büyümeyi `indicator-drag.js` kare başına yazar,
+   * oturmayı Web Animations oynatır. CSS geçişi / büyüme animasyonu bu sırada kapalıdır (parmağın gerisinde
+   * kalıp takılma yaratıyordu).
    */
-  .ui-segment-group--indicator,
-  .ui-tab-list--indicator {
-    --ui-indicator-press-scale: 1.12;
-    --ui-indicator-press-scale-y: 1.3;
-  }
-
-  /** Kaydırılabilir şerit `overflow: auto` taşır; taşmıyorken basılı tutulunca kırpma kalkar. */
-  .ui-tab-list--indicator.ui-tab-list--segmented[data-ui-indicator-pressed='true'],
-  .ui-segment-group--indicator.ui-segment-group[data-ui-indicator-pressed='true'] {
-    overflow: visible;
-  }
-
-  .ui-selection-indicator[data-pressed='true'] > .ui-selection-indicator-fill {
-    transform: scale(var(--ui-indicator-press-scale), var(--ui-indicator-press-scale-y));
-  }
-
   .ui-selection-indicator[data-dragging='true'] {
-    transition:
-      transform 70ms linear,
-      width 180ms var(--ui-indicator-ease),
-      height 180ms var(--ui-indicator-ease);
+    transition: none;
+    transform-origin: 0 0;
+  }
+
+  .ui-selection-indicator[data-pressed='true'] > .ui-selection-indicator-fill,
+  .ui-selection-indicator[data-dragging='true'] > .ui-selection-indicator-fill {
+    animation: none;
+    will-change: transform;
+  }
+
+  /** Taşmayan şerit basılıyken kırpmaz (dock dahil): büyüyen zemin şeridin dışına taşar. */
+  .ui-tab-list--indicator[data-ui-indicator-pressed='true'],
+  .ui-segment-group--indicator[data-ui-indicator-pressed='true'] {
+    overflow: visible !important;
+  }
+
+  /** Sürüklerken seçili rengi göstergenin altındaki öğe alır; asıl seçili sönük kalır. */
+  [data-ui-indicator-dragging] .ui-segment.ui-segment--selected:not([data-ui-indicator-over]) {
+    color: color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground));
+  }
+
+  .ui-tab-list--indicator[data-ui-indicator-dragging] .ui-tab-trigger--segmented-selected:not([data-ui-indicator-over]) :is(.ui-tab-trigger-label, .ui-tab-trigger-icon .ui-icon) {
+    @apply text-base-600;
+  }
+
+  .dark .ui-tab-list--indicator[data-ui-indicator-dragging] .ui-tab-trigger--segmented-selected:not([data-ui-indicator-over]) :is(.ui-tab-trigger-label, .ui-tab-trigger-icon .ui-icon):not([data-ui-mode='light'] *) {
+    @apply text-muted-foreground;
+  }
+
+  [data-ui-indicator-dragging] .ui-segment[data-ui-indicator-over]:not(:disabled),
+  .ui-tab-list--indicator[data-ui-indicator-dragging] .ui-tab-trigger--segmented[data-ui-indicator-over]:not(:disabled) :is(.ui-tab-trigger-label, .ui-tab-trigger-icon .ui-icon):not(#_) {
+    @apply bg-transparent bg-none;
+    color: var(--ui-selected-fg);
   }
 
   /**
@@ -6785,10 +6812,6 @@
 
     .ui-selection-indicator[data-pop] > .ui-selection-indicator-fill {
       animation: none;
-    }
-
-    .ui-selection-indicator-fill {
-      transition: none;
     }
   }
 }

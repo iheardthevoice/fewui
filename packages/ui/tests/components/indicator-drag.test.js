@@ -12,6 +12,11 @@ function stubLayout() {
       const i = siblings.indexOf(this)
       return { left: i * 100, right: i * 100 + 100, top: 0, bottom: 40, width: 100, height: 40, x: i * 100, y: 0 }
     }
+    if (this.classList?.contains('ui-selection-indicator')) {
+      const x = Number(/translate3d\((-?[\d.]+)px/.exec(this.style.transform)?.[1] || 0)
+      const width = parseFloat(this.style.width) || 0
+      return { left: x, right: x + width, top: 0, bottom: 40, width, height: 40, x, y: 0 }
+    }
     return { left: 0, right: 300, top: 0, bottom: 40, width: 300, height: 40, x: 0, y: 0 }
   }
   const spies = [
@@ -24,8 +29,10 @@ function stubLayout() {
   return () => spies.forEach((s) => s.mockRestore())
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 function pointer(type, target, clientX, init = {}) {
-  const event = new window.PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch', clientX, clientY: 20, ...init })
+  const event = new window.PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX, clientY: 20, ...init })
   target.dispatchEvent(event)
 }
 
@@ -72,20 +79,51 @@ describe('kayan gösterge — basılı tut / sürükle', () => {
     expect(items).toHaveLength(3)
 
     pointer('pointerdown', items[0], 50)
-    await flush(2)
     expect(indicator.getAttribute('data-pressed')).toBe('true')
 
     pointer('pointermove', window, 140)
     pointer('pointermove', window, 260)
-    await flush(2)
     expect(indicator.getAttribute('data-dragging')).toBe('true')
-    expect(indicator.style.transform).toContain('translate3d(200px')
+    await wait(500)
+    // Uçta sınırlanır (son öğenin merkezi) ve üstündeki öğe seçili rengi alır; seçim henüz değişmez.
+    expect(indicator.style.transform).toContain('translate3d(200')
+    expect(items[2].hasAttribute('data-ui-indicator-over')).toBe(true)
+    expect(wrapper.vm.value).toBe('a')
 
     pointer('pointerup', window, 260)
-    await flush(40)
+    await wait(500)
     expect(wrapper.vm.value).toBe('c')
     expect(indicator.getAttribute('data-pressed')).toBeNull()
     expect(indicator.getAttribute('data-dragging')).toBeNull()
+    expect(items[2].hasAttribute('data-ui-indicator-over')).toBe(false)
+    expect(indicator.style.transform).toContain('translate3d(200px')
+  })
+
+  it('seçili olmayan öğede basılı tutunca gösterge oraya gelir ve bırakınca seçilir', async () => {
+    const wrapper = mountUi(SegmentHost)
+    await flush(40)
+    const items = document.querySelectorAll('.ui-segment')
+    pointer('pointerdown', items[1], 150)
+    await wait(300)
+    expect(document.querySelector('.ui-selection-indicator').getAttribute('data-dragging')).toBe('true')
+    pointer('pointerup', window, 150)
+    await wait(100)
+    expect(wrapper.vm.value).toBe('b')
+  })
+
+  it('iptal edilen sürükleme (sayfa kaydırma) seçimi değiştirmez', async () => {
+    const wrapper = mountUi(SegmentHost)
+    await flush(40)
+    const items = document.querySelectorAll('.ui-segment')
+    const indicator = document.querySelector('.ui-selection-indicator')
+    pointer('pointerdown', items[0], 50)
+    pointer('pointermove', window, 260)
+    await wait(100)
+    pointer('pointercancel', window, 260)
+    await wait(450)
+    expect(wrapper.vm.value).toBe('a')
+    expect(indicator.style.transform).toContain('translate3d(0px')
+    expect(document.querySelector('[data-ui-indicator-dragging]')).toBeNull()
   })
 
   it('kısa dokunuş sürükleme sayılmaz; basılı durum bırakınca kalkar', async () => {
@@ -96,7 +134,7 @@ describe('kayan gösterge — basılı tut / sürükle', () => {
     pointer('pointerdown', items[0], 50)
     pointer('pointermove', window, 52)
     pointer('pointerup', window, 52)
-    await flush(10)
+    await wait(400)
     expect(wrapper.vm.value).toBe('a')
     expect(indicator.getAttribute('data-pressed')).toBeNull()
   })

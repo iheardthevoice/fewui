@@ -41,6 +41,29 @@ Türetilmiş değişkenler (`--surface-bg`, `--control-bg`, `--input-background`
 `--ui-focus-ring`, radius basamakları) `src/theme/tokens.js` → `DERIVED_VARS` içindedir ve her tema
 bloğuna yazılır. Bir token olarak açıkça verilirse türetilmiş formülün yerine geçer.
 
+### Bileşen değişkenleri
+
+Renk ve köşe token'larının yetmediği yerde tema, bileşenin biçimini de değiştirir. Değişkenler isteğe bağlıdır;
+verilmeyen bugünkü görünümde kalır. `tokens`, `overrides` ve `<ui-theme-provider>` içinde `--` ile yazılır.
+
+Segmentli sekme (`ui-tabs variant="segmented"`):
+
+| Değişken | Etki |
+|------|-----------|
+| `--ui-tabs-bg`, `--ui-tabs-border`, `--ui-tabs-radius`, `--ui-tabs-shadow` | Şerit. `shadow` verilirse kenarlığın yerine geçer (yatay şeritte kenarlık iç gölgedir) |
+| `--ui-tabs-item-radius` | Sekme ve kayan seçim zemini köşesi |
+| `--ui-tabs-fill`, `--ui-tabs-fill-shadow`, `--ui-tabs-selected-fg` | Seçili zemin (renk veya gradyan), gölgesi, seçili metin / ikon |
+| `--ui-tabs-fg`, `--ui-tabs-hover-fg` | Pasif ve üzerine gelinen metin / ikon |
+| `--ui-tabs-label-size`, `-weight`, `-tracking`, `-transform`, `-font` | Etiket yazısı |
+
+```js
+// Köşeli, alt çizgili sekme
+tokens: { light: { '--ui-tabs-radius': '0', '--ui-tabs-item-radius': '0', '--ui-tabs-fill': 'transparent',
+  '--ui-tabs-fill-shadow': 'inset 0 -2px 0 var(--primary)' } }
+```
+
+`--ui-tabs-fill` ile `--ui-tabs-selected-fg` birlikte verilir; metin dolgunun üstünde okunmalıdır.
+
 ### Katmanlar, renk biçimi ve üretilen dosyalar
 
 - **Katmanlar:** primitive (`base`, `chart*`, `radius`, fontlar) → semantic (`background`, `primary`, `danger` …) → component (türetilmiş `--primary-soft`, `--ui-hover` …). `TOKEN_LAYERS` (`src/theme/design-tokens.js`) listeler.

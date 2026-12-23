@@ -24,6 +24,12 @@
               <ui-form-row label="Kişi sayısı">
                 <ui-input model-value="4" />
               </ui-form-row>
+              <ui-tabs v-model="tab" variant="segmented" fit="full">
+                <ui-tab-list :aria-label="`${preview.label} gezinme`">
+                  <ui-tab-trigger value="menu" label="Menü" icon="utensils" />
+                  <ui-tab-trigger value="orders" label="Siparişler" icon="receipt" />
+                </ui-tab-list>
+              </ui-tabs>
               <ui-button block>Rezervasyon yap</ui-button>
             </div>
           </ui-card>
@@ -39,9 +45,23 @@ export default {
   data() {
     return {
       mode: 'dark',
+      tab: 'menu',
       previews: [
         { label: 'Turuncu marka', overrides: { primary: '#ea580c' }, defaults: null },
         { label: 'Yeşil marka, sıkı yoğunluk', overrides: { primary: '#15803d' }, defaults: { density: 'compact' } },
+        {
+          label: 'Köşeli, çizgili sekme',
+          // Bileşen değişkenleri: `themes/README.md` § Bileşen değişkenleri.
+          overrides: {
+            '--ui-tabs-radius': '0',
+            '--ui-tabs-item-radius': '0',
+            '--ui-tabs-fill': 'transparent',
+            '--ui-tabs-fill-shadow': 'inset 0 -2px 0 var(--primary)',
+            '--ui-tabs-label-transform': 'uppercase',
+            '--ui-tabs-label-tracking': '0.06em',
+          },
+          defaults: null,
+        },
       ],
     }
   },

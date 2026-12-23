@@ -164,7 +164,7 @@ Kart gövdesi (`ui-card-body`) varsayılan olarak bu tabanı kullanır.
 
 **Katman sırası:** dialog ve sheet açılınca altta açık kalan popover, dropdown ve select kapanır; arkada etkileşimli kalmazlar. Dialog içinden açılan yüzen katman her zaman dialogun üstündedir. Sıra `src/theme/overlay-stack.js` kaydından gelir (taban: dialog 400, onay 420, popover 450, toast 500).
 
-**Segment ve segmented sekme basılı tutulup sürüklenir (Liquid Glass):** `ui-segment-group` ve `ui-tabs variant="segmented"` yatay şeridinde seçili öğeye basınca kayan zemin büyür (şerit taşmıyorsa dışına taşar); parmak yatayda kayınca zemin parmağı izler, bırakılan öğe seçilir (sekme, segment ya da `to` bağlantısı aynı tıklama yolundan). Kısa dokunuş normal seçimdir; dikey hareket sayfayı kaydırır. Kaydırılan şeritte sürükleme yalnız seçili öğeden başlar, diğer öğeler şeridi kaydırır. Dikey düzende ve `animated` kapalıyken yoktur.
+**Segment ve segmented sekme basılı tutulup sürüklenir (Liquid Glass):** `ui-segment-group` ve `ui-tabs variant="segmented"` yatay şeridinde seçili öğeye basınca kayan zemin hafif büyür (şerit taşmıyorsa dışına taşar, dock dahil); parmağı birebir izler, altındaki öğe seçili rengi alır, bırakılan öğe seçilir (sekme, segment ya da `to` bağlantısı aynı tıklama yolundan). Taşmayan şeritte seçili olmayan öğede kısa süre basılı tutmak da zemini parmağın altına getirir. Kısa dokunuş normal seçimdir; dikey hareket sayfayı kaydırır. Kaydırılan şeritte sürükleme yalnız seçili öğeden başlar, kenara yaklaşınca şerit kayar. Dikey düzende ve `animated` kapalıyken yoktur. Akıcılık: sürüklerken bileşen durumu değişmez, konum kare başına bir kez doğrudan yazılır, CSS geçişi kullanılmaz; seçim, oturma hareketi başladıktan sonra gönderilir (`utils/indicator-drag.js`).
 
 **Medya önizlemesi tam ekrandır (`ui-media-viewer`):** görsel, video, ses, PDF ve ek dosyası dialog içinde küçük kutuda gösterilmez; dokununca tam ekran görüntüleyici açılır. Her temada koyu zemindir. Birden fazla öğe varsa kaydırarak (fare: oklar, ← →) gezilir, altta küçük resim şeridi durur. Görsel iki parmakla, çift dokunuşla veya tekerlekle yakınlaştırılır; aşağı çekmek kapatır, tek dokunuş çubukları gizler. Kayda özgü eylemler (Aç, Kaldır) başlığın sağında ikon düğmedir (`#actions`); önizlenemeyen dosyada `#fallback` içinde "Aç" birincil düğmesi olur. `ui-photo` / `ui-photos` önizlemesi de budur.
 
@@ -290,6 +290,8 @@ Kart gövdesi (`ui-card-body`) varsayılan olarak bu tabanı kullanır.
 - **`line`:** Alt çizgi seçimi; yatayda border-bottom çizgisi; dikeyde solda ince gösterge çubuğu.
 - **`segmented`:** Yalnızca **yatay** anlamlı; dikey + `segmented` kullanılırsa liste `line` düzenine düşer.
 - **Segmented görünüm:** Dış iz `rounded-full`; açık temada iz **`bg-control` + `border-border`**, koyuda **`bg-surface-input`**; seçili hücre **`bg-surface`**, ince `border-border`, hafif gölge. İkon **üstte**, etiket **altta** (`text-[11px]`). Pasif metin açıkta **`text-base-600`**, koyuda **`text-muted-foreground`**. **Line** sekmelerde pasif metin/ikon için aynı ayrım uygulanır.
+
+- **Temaya özel biçim:** segmentli sekmenin köşesi, zemini, seçili dolgusu ve etiket yazısı `--ui-tabs-*` değişkenleriyle temadan değişir (`packages/ui/themes/README.md` § Bileşen değişkenleri). Ekranda sınıfla ezilmez.
 
 ---
 
